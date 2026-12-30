@@ -1,93 +1,632 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>podzol-catenary-picture</title>
-
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Podzol,街並み記録,日本の古い街並み,Japanese traditional landscape">
 
+<title>岡山県の街並み写真・街歩き記録｜Podzol</title>
+
+<meta name="description"
+content="岡山県の古い街並み、港町、農村、宿場町などを訪れて撮影した写真と街歩きの記録。玉野市、瀬戸内市、備前市、高梁市、真庭市、津山市などを紹介します。">
+
+<link rel="canonical" href="https://podzol-catenary.github.io/music-website./machinami/landscape/okayama.html">
+
+<link rel="stylesheet" href="../../../style.css">
+
+<style>
+
+/* 全体 */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f5f3ee;
+    color: #333;
+    font-family: "Yu Gothic", "Meiryo", sans-serif;
+    line-height: 1.8;
+}
+
+/* ヘッダー */
+.site-header {
+    background: #26352f;
+    color: white;
+    padding: 20px;
+}
+
+.header-inner {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.site-title {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    margin: 0;
+}
+
+.site-subtitle {
+    color: #d1d9d3;
+    font-size: 13px;
+    margin: 0;
+}
+
+.global-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 12px;
+}
+
+.global-nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* メイン */
+main {
+    max-width: 1050px;
+    margin: auto;
+    padding: 25px 20px;
+}
+
+/* パンくず */
+.breadcrumb {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.breadcrumb a {
+    color: #52685a;
+    text-decoration: none;
+}
+
+/* 県タイトル */
+.prefecture-header {
+    background: #fff;
+    padding: 35px 25px;
+    border-left: 5px solid #718477;
+    margin-bottom: 35px;
+}
+
+.prefecture-header .en {
+    font-family: Georgia, serif;
+    color: #89958a;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.prefecture-header h1 {
+    font-size: 32px;
+    margin: 5px 0;
+}
+
+.prefecture-header p {
+    margin: 8px 0 0;
+}
+
+/* 市町村セクション */
+.city-section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 28px;
+    border: 1px solid #e6e2d9;
+    border-radius: 6px;
+}
+
+.city-heading {
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.city-heading h2 {
+    font-size: 22px;
+    margin: 0;
+}
+
+.city-heading p {
+    color: #888;
+    font-size: 12px;
+    margin: 2px 0 0;
+    letter-spacing: 1px;
+}
+
+/* 小分類 */
+.area-heading {
+    font-size: 15px;
+    color: #596b5d;
+    margin: 20px 0 10px;
+    padding-left: 10px;
+    border-left: 3px solid #718477;
+}
+
+/* リンクカード */
+.area-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.area-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 18px;
+    background: #f6f5f1;
+    border: 1px solid #e8e5dc;
+    border-radius: 5px;
+    text-decoration: none;
+    color: #333;
+    transition: 0.2s;
+}
+
+.area-card:hover {
+    background: #e9eee9;
+    border-color: #718477;
+    transform: translateY(-2px);
+}
+
+.area-card strong {
+    display: block;
+    font-size: 16px;
+}
+
+.area-card small {
+    display: block;
+    color: #888;
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+.arrow {
+    color: #718477;
+    font-size: 20px;
+}
+
+/* 準備中 */
+.preparing {
+    color: #999;
+    background: #f6f5f1;
+    padding: 12px 16px;
+    font-size: 14px;
+}
+
+/* 戻る */
+.back-area {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.back-button {
+    display: inline-block;
+    padding: 12px 35px;
+    background: #34443b;
+    color: white !important;
+    text-decoration: none;
+    border-radius: 3px;
+}
+
+.back-button:hover {
+    background: #52685a;
+}
+
+/* フッター */
+.site-footer {
+    background: #26352f;
+    color: #ddd;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.site-footer a {
+    color: white;
+    text-decoration: none;
+}
+
+.footer-title {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    letter-spacing: 2px;
+}
+
+/* スマホ */
+@media (max-width: 600px) {
+
+    main {
+        padding: 20px 12px;
+    }
+
+    .prefecture-header {
+        padding: 25px 18px;
+    }
+
+    .prefecture-header h1 {
+        font-size: 27px;
+    }
+
+    .city-section {
+        padding: 18px 14px;
+    }
+
+    .city-heading h2 {
+        font-size: 20px;
+    }
+
+    .area-list {
+        grid-template-columns: 1fr;
+    }
+
+    .area-card {
+        padding: 13px;
+    }
+
+}
+
+</style>
 </head>
+
 <body>
 
-<h1>Podzol/街並み記録</h1>
-<section>
-<p>
+<!-- ヘッダー -->
+<header class="site-header">
+<div class="header-inner">
 
-<hr class="line">
-
-<section>
-<p>
-<h1>岡山県</h1>
-
-<h3>岡山市</h3>
-<h4>-準備中-</h4>
-<br>
-<hr class="line">
-
-
-<h3>玉野市</h3>
-   <a href="okayama/tamano/uno/uno.html" class="link-button"> ▶︎玉野市 宇野地区</a> <br>
-   <a href="okayama/tamano/tama/tama.html" class="link-button"> ▶︎玉野市 玉地区</a> <br>
-<br>
-<hr class="line">
-
-<h3>瀬戸内市</h3>
-   <a href="okayama/setouchi/ushimad/ushimad.html" class="link-button"> ▶︎瀬戸内市 牛窓町</a> <br>
-<br>
-<hr class="line">
-
-<h3>和気郡</h3>
-   <a href="okayama/wake/wake/wake.html" class="link-button"> ▶︎和気郡 和気町</a> <br>
-<br>
-<hr class="line">
-
-
-<h3>備前市</h3>
-   <a href="okayama/bizen/yoshinaga/yoshinaga.html" class="link-button"> ▶︎備前市 吉永町</a> <br>
-   <a href="okayama/bizen/mitsuishi/mitsuishi.html" class="link-button"> ▶︎備前市 三石町</a> <br>
-<br>
-<hr class="line">
-
-
-
-<h3>高梁市</h3>
-<h4>市街地</h4>
-   <a href="okayama/takahashi/takahashi/takahashi.html" class="link-button"> ▶︎高梁市街</a> <br>
-<br>
-<h4>北部</h4>
-   <a href="okayama/takahashi/kyose/kyose.html" class="link-button"> ▶︎高梁市 巨瀬町</a> <br>
-   <a href="okayama/takahashi/ukan/ukan.html" class="link-button"> ▶︎高梁市 有漢町</a> <br>
-<br>
-<h4>南部</h4>
-   <a href="okayama/takahashi/kawakami/kawakami.html" class="link-button"> ▶︎高梁市 川上町</a> <br>
-   <a href="okayama/takahashi/bicchuu/bicchuu.html" class="link-button"> ▶︎高梁市 備中町布賀/長屋</a> <br>
-   <a href="okayama/takahashi/nariwa/nariwa.html" class="link-button"> ▶︎高梁市 成羽町</a> <br>
-<br>
-<hr class="line">
-
-<h3>真庭市</h3>
-   <a href="okayama/maniwa/kuze/kuze.html" class="link-button"> ▶︎真庭市 久世</a> <br>
-   <a href="okayama/maniwa/hokubou/hokubou.html" class="link-button"> ▶︎真庭市 北房</a> <br>
-   <a href="okayama/maniwa/katta/katta.html" class="link-button"> ▶︎真庭市 鹿田</a> <br>
-   <a href="okayama/maniwa/magaonsen/magaonsen.html" class="link-button"> ▶︎真庭市 真賀温泉</a> <br>
-<br>
-
-<hr class="line">
-<h3>津山市</h3>
-   <a href="okayama/tsuyama/tsuyama/tsuyama.html" class="link-button"> ▶︎津山市</a> <br>
-
-<br>
-
-<hr class="line">
+<p class="site-title">Podzol</p>
+<p class="site-subtitle">
+日本各地の古い街並み・街歩き・風景写真
 </p>
+
+<nav class="global-nav">
+<a href="../landscape.html">Home</a>
+<a href="../landscape.html#regions">地域から探す</a>
+<a href="../../film/film.html">Film</a>
+</nav>
+
+</div>
+</header>
+
+
+<main>
+
+<!-- パンくずリスト -->
+<div class="breadcrumb">
+<a href="../landscape.html">Home</a>
+&nbsp; / &nbsp; 岡山県
+</div>
+
+
+<!-- 県タイトル -->
+<section class="prefecture-header">
+
+<div class="en">OKAYAMA PREFECTURE</div>
+
+<h1>岡山県の街並み記録</h1>
+
+<p>
+瀬戸内海沿岸の港町から、県北の山間に残る集落や宿場町まで。
+岡山県各地を歩いて撮影した街並みと風景を紹介します。
+</p>
+
 </section>
 
-<hr class="line">
+
+<!-- 岡山市 -->
+<section class="city-section">
+
+<div class="city-heading">
+<h2>岡山市</h2>
+<p>OKAYAMA CITY</p>
+</div>
+
+<p class="preparing">現在準備中です。</p>
+
+</section>
+
+
+<!-- 玉野市 -->
+<section class="city-section">
+
+<div class="city-heading">
+<h2>玉野市</h2>
+<p>TAMANO CITY</p>
+</div>
+
+<div class="area-list">
+
+<a href="okayama/tamano/uno/uno.html"
+class="area-card">
+<div>
+<strong>宇野地区</strong>
+<small>港町・港湾の街並み</small>
+</div>
+<span class="arrow">›</span>
+</a>
+
+<a href="okayama/tamano/tama/tama.html"
+class="area-card">
+<div>
+<strong>玉地区</strong>
+<small>造船所と企業城下町</small>
+</div>
+<span class="arrow">›</span>
+</a>
+
+</div>
+</section>
+
+
+<!-- 瀬戸内市 -->
+<section class="city-section">
+
+<div class="city-heading">
+<h2>瀬戸内市</h2>
+<p>SETOUCHI CITY</p>
+</div>
+
+<div class="area-list">
+
+<a href="okayama/setouchi/ushimad/ushimad.html"
+class="area-card">
+<div>
+<strong>牛窓町</strong>
+<small>瀬戸内海の港町・古い街並み</small>
+</div>
+<span class="arrow">›</span>
+</a>
+
+</div>
+</section>
+
+
+<!-- 和気郡 -->
+<section class="city-section">
+
+<div class="city-heading">
+<h2>和気郡</h2>
+<p>WAKE DISTRICT</p>
+</div>
+
+<div class="area-list">
+
+<a href="okayama/wake/wake/wake.html"
+class="area-card">
+<div>
+<strong>和気町</strong>
+<small>吉井川沿いの街並み</small>
+</div>
+<span class="arrow">›</span>
+</a>
+
+</div>
+</section>
+
+
+<!-- 備前市 -->
+<section class="city-section">
+
+<div class="city-heading">
+<h2>備前市</h2>
+<p>BIZEN CITY</p>
+</div>
+
+<div class="area-list">
+
+<a href="okayama/bizen/yoshinaga/yoshinaga.html"
+class="area-card">
+<div>
+<strong>吉永町</strong>
+<small>旧商店と煉瓦産業の街並み</small>
+</div>
+<span class="arrow">›</span>
+</a>
+
+<a href="okayama/bizen/mitsuishi/mitsuishi.html"
+class="area-card">
+<div>
+<strong>三石町</strong>
+<small>煉瓦産業で栄えた町</small>
+</div>
+<span class="arrow">›</span>
+</a>
+
+</div>
+</section>
+
+
+<!-- 高梁市 -->
+<section class="city-section">
+
+<div class="city-heading">
+<h2>高梁市</h2>
+<p>TAKAHASHI CITY</p>
+</div>
+
+<h3 class="area-heading">市街地</h3>
+
+<div class="area-list">
+
+<a href="okayama/takahashi/takahashi/takahashi.html"
+class="area-card">
+<div>
+<strong>高梁市街</strong>
+<small>城下町の街並み</small>
+</div>
+<span class="arrow">›</span>
+</a>
+
+</div>
+
+
+<h3 class="area-heading">北部</h3>
+
+<div class="area-list">
+
+<a href="okayama/takahashi/kyose/kyose.html"
+class="area-card">
+<div>
+<strong>巨瀬町</strong>
+<small>有漢川沿いの集落</small>
+</div>
+<span class="arrow">›</span>
+</a>
+
+<a href="okayama/takahashi/ukan/ukan.html"
+class="area-card">
+<div>
+<strong>有漢町</strong>
+<small>川沿いの木造家屋と町並み</small>
+</div>
+<span class="arrow">›</span>
+</a>
+
+</div>
+
+
+<h3 class="area-heading">南部</h3>
+
+<div class="area-list">
+
+<a href="okayama/takahashi/kawakami/kawakami.html"
+class="area-card">
+<div>
+<strong>川上町</strong>
+<small>山間部の街並み</small>
+</div>
+<span class="arrow">›</span>
+</a>
+
+<a href="okayama/takahashi/bicchuu/bicchuu.html"
+class="area-card">
+<div>
+<strong>備中町 布賀・長屋</strong>
+<small>山間の集落</small>
+</div>
+<span class="arrow">›</span>
+</a>
+
+<a href="okayama/takahashi/nariwa/nariwa.html"
+class="area-card">
+<div>
+<strong>成羽町</strong>
+<small>歴史ある町並み</small>
+</div>
+<span class="arrow">›</span>
+</a>
+
+</div>
+</section>
+
+
+<!-- 真庭市 -->
+<section class="city-section">
+
+<div class="city-heading">
+<h2>真庭市</h2>
+<p>MANIWA CITY</p>
+</div>
+
+<div class="area-list">
+
+<a href="okayama/maniwa/kuze/kuze.html"
+class="area-card">
+<div>
+<strong>久世</strong>
+<small>旧出雲街道の宿場町</small>
+</div>
+<span class="arrow">›</span>
+</a>
+
+<a href="okayama/maniwa/hokubou/hokubou.html"
+class="area-card">
+<div>
+<strong>北房</strong>
+<small>備中川沿いの街並み</small>
+</div>
+<span class="arrow">›</span>
+</a>
+
+<a href="okayama/maniwa/katta/katta.html"
+class="area-card">
+<div>
+<strong>鹿田</strong>
+<small>水田地帯の小さな集落</small>
+</div>
+<span class="arrow">›</span>
+</a>
+
+<a href="okayama/maniwa/magaonsen/magaonsen.html"
+class="area-card">
+<div>
+<strong>真賀温泉</strong>
+<small>山間の温泉街と路地</small>
+</div>
+<span class="arrow">›</span>
+</a>
+
+</div>
+</section>
+
+
+<!-- 津山市 -->
+<section class="city-section">
+
+<div class="city-heading">
+<h2>津山市</h2>
+<p>TSUYAMA CITY</p>
+</div>
+
+<div class="area-list">
+
+<a href="okayama/tsuyama/tsuyama/tsuyama.html"
+class="area-card">
+<div>
+<strong>津山市</strong>
+<small>城下町・旧街道の街並み</small>
+</div>
+<span class="arrow">›</span>
+</a>
+
+</div>
+</section>
+
+
+<!-- 戻る -->
+<div class="back-area">
+
+<a href="../landscape.html" class="back-button">
+街並み記録トップへ戻る
+</a>
+
+</div>
+
+</main>
+
+
+<!-- フッター -->
+<footer class="site-footer">
+
+<div class="footer-title">Podzol</div>
+
 <p>
-<a href="https://podzol-catenary.github.io/music-website./machinami/landscape/landscape.html" class="link-button"> ▶︎戻る</a>
+日本各地の街並み・風景・暮らしの記録
 </p>
-<hr class="line">
+
+<p>
+<a href="#top">ページ上部へ戻る ↑</a>
+</p>
+
+<p style="font-size:12px;color:#aaa;">
+© Podzol
+</p>
+
+</footer>
 
 </body>
 </html>
