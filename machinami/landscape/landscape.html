@@ -1,273 +1,584 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<head>Podzol｜日本各地の古い街並み・街歩き・風景写真</head>
-
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description"
-content="日本各地の街並みを写真で紹介する個人サイトです。
-日本の古い町並みや漁村、農村を主に公共交通機関を利用して訪れ、
-現地の生活・暮らしを写真で記録しています。">
+
+<title>Podzol｜日本各地の古い街並み・街歩き・風景写真</title>
+
+<meta name="description" content="日本各地の古い街並み、漁村、農村などを訪れ、公共交通機関を利用した街歩きや旅行で撮影した写真を紹介する個人サイトです。">
+
+<meta name="keywords" content="日本の街並み,古い町並み,街歩き,風景写真,漁村,農村,旅行記,フィルム写真">
+
+<meta name="theme-color" content="#f5f3ee">
+
+<link rel="canonical" href="https://podzol-catenary.github.io/music-website./machinami/landscape/landscape.html">
 
 <link rel="stylesheet" href="../../style.css">
 
 <style>
-/* 地方ごとのまとまり */
-.region {
-    margin-bottom: 40px;
+
+/* 全体 */
+* {
+    box-sizing: border-box;
 }
 
-/* 写真を横並びにする */
-.photo-list {
+body {
+    margin: 0;
+    background: #f5f3ee;
+    color: #333;
+    font-family:
+        "Noto Sans JP",
+        "Yu Gothic",
+        "Meiryo",
+        sans-serif;
+    line-height: 1.8;
+}
+
+/* ヘッダー */
+.site-header {
+    background: #26352f;
+    color: #fff;
+    padding: 22px 20px;
+}
+
+.header-inner {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.site-title {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    letter-spacing: 3px;
+    margin: 0;
+}
+
+.site-subtitle {
+    font-size: 13px;
+    color: #d1d9d3;
+    margin: 0;
+}
+
+.global-nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 25px;
+    margin-top: 15px;
 }
 
-/* 1県分のカード */
+.global-nav a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.global-nav a:hover {
+    color: #d7b98a;
+}
+
+/* メイン写真 */
+.hero {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.hero-image {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 5px;
+    display: block;
+}
+
+.hero-text {
+    background: #fff;
+    padding: 25px;
+    border-left: 4px solid #718477;
+}
+
+.hero-text h2 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    margin: 0 0 10px;
+}
+
+/* メインコンテンツ */
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+/* セクション */
+.section-title {
+    font-size: 25px;
+    border-bottom: 2px solid #52685a;
+    padding-bottom: 8px;
+    margin-bottom: 25px;
+}
+
+/* 地方ごとの区切り */
+.region {
+    background: #fff;
+    margin-bottom: 25px;
+    padding: 22px;
+    border-radius: 6px;
+    border: 1px solid #e6e2d9;
+}
+
+.region h3 {
+    font-size: 19px;
+    margin: 0 0 18px;
+    padding-left: 12px;
+    border-left: 4px solid #718477;
+}
+
+/* 写真一覧 */
+.photo-list {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill, minmax(150px, 1fr));
+    gap: 18px;
+}
+
+/* 県別カード */
 .photo-card {
-    width: 200px;
+    display: block;
+    color: #333;
+    text-align: center;
+    text-decoration: none;
+    transition: transform 0.25s;
+}
+
+.photo-card img {
+    width: 100%;
+    height: 145px;
+    object-fit: cover;
+    display: block;
+    border-radius: 5px;
+    transition: opacity 0.25s;
+}
+
+.photo-card p {
+    margin: 8px 0 0;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.photo-card:hover {
+    transform: translateY(-4px);
+}
+
+.photo-card:hover img {
+    opacity: 0.8;
+}
+
+/* 地域見出し */
+.region-label {
+    font-size: 12px;
+    color: #888;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+}
+
+/* Film */
+.film-section {
+    background: #34443b;
+    color: white;
+    padding: 35px 25px;
+    margin: 40px 0;
+    text-align: center;
+    border-radius: 5px;
+}
+
+.film-section h2 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    margin: 0;
+}
+
+.film-section p {
+    color: #d9dfda;
+}
+
+.film-button {
+    display: inline-block;
+    padding: 10px 30px;
+    margin-top: 10px;
+    border: 1px solid white;
+    color: white;
+    text-decoration: none;
+    transition: 0.25s;
+}
+
+.film-button:hover {
+    background: white;
+    color: #34443b;
+}
+
+/* フッター */
+.site-footer {
+    background: #26352f;
+    color: #ddd;
+    padding: 30px 20px;
+    margin-top: 50px;
     text-align: center;
 }
 
-/* 写真 */
-.photo-card img {
-    width: 100%;
-    height: 140px;
-    object-fit: cover;
-    display: block;
-    border-radius: 8px;
-    transition: opacity 0.3s;
+.site-footer a {
+    color: #fff;
+    text-decoration: none;
 }
 
-/* マウスを乗せたとき */
-.photo-card img:hover {
-    opacity: 0.7;
+.site-footer a:hover {
+    color: #d7b98a;
 }
 
-/* 県名 */
-.photo-card p {
-    margin-top: 8px;
-    font-size: 16px;
+.footer-title {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    letter-spacing: 2px;
 }
+
+/* スマホ */
+@media (max-width: 600px) {
+
+    .site-title {
+        font-size: 27px;
+    }
+
+    .hero-image {
+        height: 220px;
+    }
+
+    .hero-text {
+        padding: 18px;
+    }
+
+    .photo-list {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .photo-card img {
+        height: 120px;
+    }
+
+    .region {
+        padding: 16px;
+    }
+
+    .section-title {
+        font-size: 22px;
+    }
+}
+
 </style>
-
 </head>
 
 <body>
 
-<h1>Podzol/街並み記録</h1>
-<br>
-<p>写真趣味・街歩き好きのPodzolが2020年頃から歩いて撮影した日本各地の街並みを紹介するページです。個人的な感想を交えつつ、半分紹介、半分旅行記という感じで雑多に綴っています。<br>
-カメラ遍歴<br>
-2020〜 Nikon D3100<br>
-2023〜 Sony RX100, Fujifilm XT2<br>
-2026〜 Nikon FM2, Pentax SV (Film)<br> </p>
-<br>
-<h2>都道府県別の一覧ページ</h2>
+<!-- ヘッダー -->
+<header class="site-header">
 
-<section>
+<div class="header-inner">
 
-<hr class="line">
+<h1 class="site-title">Podzol</h1>
 
-<!-- 北海道地方 -->
+<p class="site-subtitle">
+日本各地の古い街並み・街歩き・風景写真
+</p>
+
+<nav class="global-nav">
+<a href="#home">Home</a>
+<a href="#regions">地域から探す</a>
+<a href="#film">Film</a>
+<a href="#about">About</a>
+</nav>
+
+</div>
+</header>
+
+
+<!-- メインビジュアル -->
+<section class="hero" id="home">
+
+<!-- お気に入りの写真に変更してください -->
+<img
+src="hiroshima/takehara/takehara/T5.JPG"
+alt="広島県竹原市の古い街並み"
+class="hero-image">
+
+<div class="hero-text">
+
+<h2>街を歩き、暮らしを見つめ、写真に残す。</h2>
+
+<p>
+写真趣味・街歩き好きのPodzolが、
+2020年頃から歩いて撮影した日本各地の街並みを紹介しています。
+</p>
+
+<p>
+古い町並み、漁村、農村、地方都市など。
+公共交通機関を利用して各地を訪れ、
+現地の生活や風景を写真に記録しています。
+</p>
+
+</div>
+</section>
+
+
+<main>
+
+<!-- 地域一覧 -->
+<section id="regions">
+
+<h2 class="section-title">地域から探す</h2>
+
+<!-- 北海道 -->
 <div class="region">
+<div class="region-label">HOKKAIDO</div>
 <h3>北海道地方</h3>
 
 <div class="photo-list">
 
 <a href="hokkaido.html" class="photo-card">
-    <img src="hokkaido/asahikawa/DSC_0295.JPG" alt="北海道の街並み">
-    <p>北海道</p>
+<img src="hokkaido/asahikawa/DSC_0295.JPG"
+alt="北海道旭川市の街並み">
+<p>北海道</p>
 </a>
 
 </div>
 </div>
 
 
-<hr class="line">
-
-<!-- 東北地方 -->
+<!-- 東北 -->
 <div class="region">
+<div class="region-label">TOHOKU</div>
 <h3>東北地方</h3>
 
 <div class="photo-list">
 
 <a href="iwate.html" class="photo-card">
-    <img src="iwate/ninohe/ninohe/1.JPG" alt="岩手県の街並み">
-    <p>岩手県</p>
+<img src="iwate/ninohe/ninohe/1.JPG"
+alt="岩手県二戸市の街並み">
+<p>岩手県</p>
 </a>
 
 <a href="akita.html" class="photo-card">
-    <img src="akita/yokote/asamai/DSC06196.JPG" alt="秋田県の街並み">
-    <p>秋田県</p>
+<img src="akita/yokote/asamai/DSC06196.JPG"
+alt="秋田県横手市の街並み">
+<p>秋田県</p>
 </a>
 
-
 </div>
 </div>
 
 
-<hr class="line">
-
-<!-- 関東地方 -->
+<!-- 関東 -->
 <div class="region">
+<div class="region-label">KANTO</div>
 <h3>関東地方</h3>
 
 <div class="photo-list">
 
 <a href="tokyo.html" class="photo-card">
-    <img src="tokyo/komagata/K1.JPG" alt="東京都の街並み">
-    <p>東京都</p>
+<img src="tokyo/komagata/K1.JPG"
+alt="東京都の街並み">
+<p>東京都</p>
 </a>
 
 </div>
 </div>
 
 
-<hr class="line">
-
-<!-- 中部地方 -->
+<!-- 中部 -->
 <div class="region">
+<div class="region-label">CHUBU</div>
 <h3>中部地方</h3>
 
 <div class="photo-list">
 
 <a href="aichi.html" class="photo-card">
-    <img src="aichi/nagoya/10.JPG" alt="愛知県の街並み">
-    <p>愛知県</p>
+<img src="aichi/nagoya/10.JPG"
+alt="愛知県名古屋市の街並み">
+<p>愛知県</p>
 </a>
 
 <a href="gihu.html" class="photo-card">
-    <img src="aichi/tajimi/T1.JPG" alt="岐阜県の街並み">
-    <p>岐阜県</p>
+<img src="aichi/tajimi/T1.JPG"
+alt="岐阜県多治見市の街並み">
+<p>岐阜県</p>
 </a>
 
 </div>
 </div>
 
 
-<hr class="line">
-
-<!-- 近畿地方 -->
+<!-- 近畿 -->
 <div class="region">
+<div class="region-label">KINKI</div>
 <h3>近畿地方</h3>
 
 <div class="photo-list">
 
 <a href="hyogo.html" class="photo-card">
-    <img src="hyogo/himeji/himeji/4.JPG" alt="兵庫県の街並み">
-    <p>兵庫県</p>
+<img src="hyogo/himeji/himeji/4.JPG"
+alt="兵庫県姫路市の街並み">
+<p>兵庫県</p>
 </a>
 
 </div>
 </div>
 
 
-<hr class="line">
-
-<!-- 山陰地方 -->
+<!-- 山陰 -->
 <div class="region">
+<div class="region-label">SANIN</div>
 <h3>山陰地方</h3>
 
 <div class="photo-list">
 
 <a href="shimane.html" class="photo-card">
-    <img src="shimane/oonan/kuchiba/K4.JPG" alt="島根県の街並み">
-    <p>島根県</p>
+<img src="shimane/oonan/kuchiba/K4.JPG"
+alt="島根県邑南町の街並み">
+<p>島根県</p>
 </a>
 
 </div>
 </div>
 
 
-<hr class="line">
-
-<!-- 中国地方 -->
+<!-- 中国 -->
 <div class="region">
+<div class="region-label">CHUGOKU</div>
 <h3>中国地方</h3>
 
 <div class="photo-list">
 
 <a href="hiroshima.html" class="photo-card">
-    <img src="hiroshima/takehara/takehara/T5.JPG" alt="広島県の街並み">
-    <p>広島県</p>
+<img src="hiroshima/takehara/takehara/T5.JPG"
+alt="広島県竹原市の街並み">
+<p>広島県</p>
 </a>
 
 <a href="okayama.html" class="photo-card">
-    <img src="okayama/setouchi/ushimad/DSCF4551.JPG" alt="岡山県の街並み">
-    <p>岡山県</p>
+<img src="okayama/setouchi/ushimad/DSCF4551.JPG"
+alt="岡山県瀬戸内市牛窓の街並み">
+<p>岡山県</p>
 </a>
 
 </div>
 </div>
 
 
-<hr class="line">
-
-<!-- 四国地方 -->
+<!-- 四国 -->
 <div class="region">
+<div class="region-label">SHIKOKU</div>
 <h3>四国地方</h3>
 
 <div class="photo-list">
 
 <a href="kagawa.html" class="photo-card">
-    <img src="kagawa/syoudo/teshima/DSCF1627.JPG" alt="香川県の街並み">
-    <p>香川県</p>
+<img src="kagawa/syoudo/teshima/DSCF1627.JPG"
+alt="香川県の街並み">
+<p>香川県</p>
 </a>
 
 <a href="ehime.html" class="photo-card">
-    <img src="ehime/ainan/sotodomari/2.JPG" alt="愛媛県の街並み">
-    <p>愛媛県</p>
+<img src="ehime/ainan/sotodomari/2.JPG"
+alt="愛媛県愛南町外泊の街並み">
+<p>愛媛県</p>
 </a>
 
 <a href="kochi.html" class="photo-card">
-    <img src="kochi/niyodogawa/sakawa/1.JPG" alt="高知県の街並み">
-    <p>高知県</p>
+<img src="kochi/niyodogawa/sakawa/1.JPG"
+alt="高知県佐川町の街並み">
+<p>高知県</p>
 </a>
 
 </div>
 </div>
 
 
-<hr class="line">
-
-<!-- 九州地方 -->
+<!-- 九州 -->
 <div class="region">
+<div class="region-label">KYUSHU</div>
 <h3>九州地方</h3>
-<p>-準備中-</p>
+<p>現在準備中です。</p>
 </div>
 
-<hr class="line">
-
 </section>
 
 
-<section>
-<h2>Film</h2>
+<!-- Film -->
+<section id="film" class="film-section">
 
-<h4>
-<a href="https://podzol-catenary.github.io/music-website./machinami/film/film.html"
-   class="link-button">
-   ▶︎Film写真
-</a>
-</h4>
-
-</section>
-
-
-<hr class="line">
+<h2>Film Photography</h2>
 
 <p>
-<a href="https://podzol-catenary.github.io/music-website./index.html"
-   class="link-button">
-   ▶︎戻る
+フィルムカメラで撮影した街並みや風景の記録。
+</p>
+
+<a href="https://podzol-catenary.github.io/music-website./machinami/film/film.html"
+class="film-button">
+Film写真を見る
+</a>
+
+</section>
+
+
+<!-- About -->
+<section id="about">
+
+<h2 class="section-title">About</h2>
+
+<p>
+Podzolによる個人の街歩き・写真記録サイトです。
+訪れた土地の風景や日々の暮らしを、
+写真と文章で紹介しています。
+</p>
+
+<p>
+<strong>Camera History</strong><br>
+2020〜 Nikon D3100<br>
+2023〜 Sony RX100 / Fujifilm X-T2<br>
+2026〜 Nikon FM2 / Pentax SV（Film）
+</p>
+
+</section>
+
+</main>
+
+
+<!-- フッター -->
+<footer class="site-footer">
+
+<div class="footer-title">Podzol</div>
+
+<p>
+日本各地の街並み・風景・暮らしの記録
+</p>
+
+<p>
+<a href="#home">ページ上部へ戻る ↑</a>
+</p>
+
+<p>
+<a href="https://podzol-catenary.github.io/music-website./index.html">
+メインページへ戻る
 </a>
 </p>
 
-<hr class="line">
-<br>
+<p style="font-size:12px; color:#aaa;">
+© Podzol
+</p>
+
+</footer>
 
 </body>
 </html>
