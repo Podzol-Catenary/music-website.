@@ -15,8 +15,6 @@ content="岡山県の古い街並み、港町、農村、宿場町などを訪�
 <link rel="stylesheet" href="../../../style.css">
 
 <style>
-
-/* 全体 */
 * {
     box-sizing: border-box;
 }
@@ -146,25 +144,26 @@ main {
     border-left: 3px solid #718477;
 }
 
-/* リンクカード */
+/* 写真付きカード一覧 */
 .area-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 14px;
 }
 
+/* カード */
 .area-card {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 10px;
-    padding: 15px 18px;
+    gap: 15px;
+    padding: 12px;
     background: #f6f5f1;
     border: 1px solid #e8e5dc;
     border-radius: 5px;
     text-decoration: none;
     color: #333;
     transition: 0.2s;
+    min-width: 0;
 }
 
 .area-card:hover {
@@ -173,21 +172,39 @@ main {
     transform: translateY(-2px);
 }
 
-.area-card strong {
+/* カード写真 */
+.area-card img {
+    width: 110px;
+    height: 85px;
+    object-fit: cover;
+    border-radius: 4px;
+    flex-shrink: 0;
+    display: block;
+}
+
+/* カード文字 */
+.area-card-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.area-card-text strong {
     display: block;
     font-size: 16px;
 }
 
-.area-card small {
+.area-card-text small {
     display: block;
     color: #888;
     font-size: 12px;
+    line-height: 1.5;
     margin-top: 3px;
 }
 
 .arrow {
     color: #718477;
     font-size: 20px;
+    flex-shrink: 0;
 }
 
 /* 準備中 */
@@ -238,7 +255,6 @@ main {
 
 /* スマホ */
 @media (max-width: 600px) {
-
     main {
         padding: 20px 12px;
     }
@@ -264,15 +280,19 @@ main {
     }
 
     .area-card {
-        padding: 13px;
+        padding: 10px;
+        gap: 12px;
     }
 
+    .area-card img {
+        width: 90px;
+        height: 75px;
+    }
 }
-
 </style>
 </head>
 
-<body>
+<body id="top">
 
 <!-- ヘッダー -->
 <header class="site-header">
@@ -292,15 +312,13 @@ main {
 </div>
 </header>
 
-
 <main>
 
-<!-- パンくずリスト -->
+<!-- パンくず -->
 <div class="breadcrumb">
 <a href="../landscape.html">Home</a>
 &nbsp; / &nbsp; 岡山県
 </div>
-
 
 <!-- 県タイトル -->
 <section class="prefecture-header">
@@ -316,7 +334,6 @@ main {
 
 </section>
 
-
 <!-- 岡山市 -->
 <section class="city-section">
 
@@ -328,7 +345,6 @@ main {
 <p class="preparing">現在準備中です。</p>
 
 </section>
-
 
 <!-- 玉野市 -->
 <section class="city-section">
@@ -342,25 +358,34 @@ main {
 
 <a href="okayama/tamano/uno/uno.html"
 class="area-card">
-<div>
+
+<img src="okayama/tamano/uno/DSCF1234.JPG"
+alt="岡山県玉野市宇野地区の港町">
+
+<div class="area-card-text">
 <strong>宇野地区</strong>
 <small>港町・港湾の街並み</small>
 </div>
+
 <span class="arrow">›</span>
 </a>
 
 <a href="okayama/tamano/tama/tama.html"
 class="area-card">
-<div>
+
+<img src="okayama/tamano/tama/DSCF5678.JPG"
+alt="岡山県玉野市玉地区の街並み">
+
+<div class="area-card-text">
 <strong>玉地区</strong>
 <small>造船所と企業城下町</small>
 </div>
+
 <span class="arrow">›</span>
 </a>
 
 </div>
 </section>
-
 
 <!-- 瀬戸内市 -->
 <section class="city-section">
@@ -374,16 +399,20 @@ class="area-card">
 
 <a href="okayama/setouchi/ushimad/ushimad.html"
 class="area-card">
-<div>
+
+<img src="setouchi/ushimad/DSCF4551.JPG"
+alt="岡山県瀬戸内市牛窓の街並み">
+
+<div class="area-card-text">
 <strong>牛窓町</strong>
 <small>瀬戸内海の港町・古い街並み</small>
 </div>
+
 <span class="arrow">›</span>
 </a>
 
 </div>
 </section>
-
 
 <!-- 和気郡 -->
 <section class="city-section">
@@ -397,16 +426,20 @@ class="area-card">
 
 <a href="okayama/wake/wake/wake.html"
 class="area-card">
-<div>
+
+<img src="okayama/wake/wake/DSCF0001.JPG"
+alt="岡山県和気町の街並み">
+
+<div class="area-card-text">
 <strong>和気町</strong>
 <small>吉井川沿いの街並み</small>
 </div>
+
 <span class="arrow">›</span>
 </a>
 
 </div>
 </section>
-
 
 <!-- 備前市 -->
 <section class="city-section">
@@ -420,25 +453,34 @@ class="area-card">
 
 <a href="okayama/bizen/yoshinaga/yoshinaga.html"
 class="area-card">
-<div>
+
+<img src="okayama/bizen/yoshinaga/DSCF0001.JPG"
+alt="岡山県備前市吉永町の街並み">
+
+<div class="area-card-text">
 <strong>吉永町</strong>
 <small>旧商店と煉瓦産業の街並み</small>
 </div>
+
 <span class="arrow">›</span>
 </a>
 
 <a href="okayama/bizen/mitsuishi/mitsuishi.html"
 class="area-card">
-<div>
+
+<img src="okayama/bizen/mitsuishi/DSCF0001.JPG"
+alt="岡山県備前市三石町の街並み">
+
+<div class="area-card-text">
 <strong>三石町</strong>
 <small>煉瓦産業で栄えた町</small>
 </div>
+
 <span class="arrow">›</span>
 </a>
 
 </div>
 </section>
-
 
 <!-- 高梁市 -->
 <section class="city-section">
@@ -454,15 +496,19 @@ class="area-card">
 
 <a href="okayama/takahashi/takahashi/takahashi.html"
 class="area-card">
-<div>
+
+<img src="okayama/takahashi/takahashi/DSCF0001.JPG"
+alt="岡山県高梁市街の街並み">
+
+<div class="area-card-text">
 <strong>高梁市街</strong>
 <small>城下町の街並み</small>
 </div>
+
 <span class="arrow">›</span>
 </a>
 
 </div>
-
 
 <h3 class="area-heading">北部</h3>
 
@@ -470,24 +516,33 @@ class="area-card">
 
 <a href="okayama/takahashi/kyose/kyose.html"
 class="area-card">
-<div>
+
+<img src="okayama/takahashi/kyose/DSCF0001.JPG"
+alt="岡山県高梁市巨瀬町の集落">
+
+<div class="area-card-text">
 <strong>巨瀬町</strong>
-<small>有漢川沿いの集落</small>
+<small>山間の集落</small>
 </div>
+
 <span class="arrow">›</span>
 </a>
 
 <a href="okayama/takahashi/ukan/ukan.html"
 class="area-card">
-<div>
+
+<img src="okayama/takahashi/ukan/DSCF0001.JPG"
+alt="岡山県高梁市有漢町の街並み">
+
+<div class="area-card-text">
 <strong>有漢町</strong>
-<small>川沿いの木造家屋と町並み</small>
+<small>川沿いの町並み</small>
 </div>
+
 <span class="arrow">›</span>
 </a>
 
 </div>
-
 
 <h3 class="area-heading">南部</h3>
 
@@ -495,34 +550,48 @@ class="area-card">
 
 <a href="okayama/takahashi/kawakami/kawakami.html"
 class="area-card">
-<div>
+
+<img src="okayama/takahashi/kawakami/DSCF0001.JPG"
+alt="岡山県高梁市川上町の風景">
+
+<div class="area-card-text">
 <strong>川上町</strong>
 <small>山間部の街並み</small>
 </div>
+
 <span class="arrow">›</span>
 </a>
 
 <a href="okayama/takahashi/bicchuu/bicchuu.html"
 class="area-card">
-<div>
+
+<img src="okayama/takahashi/bicchuu/DSCF0001.JPG"
+alt="岡山県高梁市備中町の集落">
+
+<div class="area-card-text">
 <strong>備中町 布賀・長屋</strong>
 <small>山間の集落</small>
 </div>
+
 <span class="arrow">›</span>
 </a>
 
 <a href="okayama/takahashi/nariwa/nariwa.html"
 class="area-card">
-<div>
+
+<img src="okayama/takahashi/nariwa/DSCF0001.JPG"
+alt="岡山県高梁市成羽町の街並み">
+
+<div class="area-card-text">
 <strong>成羽町</strong>
 <small>歴史ある町並み</small>
 </div>
+
 <span class="arrow">›</span>
 </a>
 
 </div>
 </section>
-
 
 <!-- 真庭市 -->
 <section class="city-section">
@@ -536,43 +605,62 @@ class="area-card">
 
 <a href="okayama/maniwa/kuze/kuze.html"
 class="area-card">
-<div>
+
+<img src="okayama/maniwa/kuze/DSCF0001.JPG"
+alt="岡山県真庭市久世の街並み">
+
+<div class="area-card-text">
 <strong>久世</strong>
 <small>旧出雲街道の宿場町</small>
 </div>
+
 <span class="arrow">›</span>
 </a>
 
 <a href="okayama/maniwa/hokubou/hokubou.html"
 class="area-card">
-<div>
+
+<img src="okayama/maniwa/hokubou/DSCF0001.JPG"
+alt="岡山県真庭市北房の街並み">
+
+<div class="area-card-text">
 <strong>北房</strong>
 <small>備中川沿いの街並み</small>
 </div>
+
 <span class="arrow">›</span>
 </a>
 
 <a href="okayama/maniwa/katta/katta.html"
 class="area-card">
-<div>
+
+<img src="okayama/maniwa/katta/DSCF0001.JPG"
+alt="岡山県真庭市鹿田の集落">
+
+<div class="area-card-text">
 <strong>鹿田</strong>
 <small>水田地帯の小さな集落</small>
 </div>
+
 <span class="arrow">›</span>
 </a>
 
 <a href="okayama/maniwa/magaonsen/magaonsen.html"
 class="area-card">
-<div>
+
+<img src="okayama/maniwa/magaonsen/DSCF0001.JPG"
+alt="岡山県真庭市真賀温泉の街並み">
+
+<div class="area-card-text">
 <strong>真賀温泉</strong>
 <small>山間の温泉街と路地</small>
 </div>
+
 <span class="arrow">›</span>
 </a>
 
 </div>
 </section>
-
 
 <!-- 津山市 -->
 <section class="city-section">
@@ -586,30 +674,29 @@ class="area-card">
 
 <a href="okayama/tsuyama/tsuyama/tsuyama.html"
 class="area-card">
-<div>
+
+<img src="okayama/tsuyama/tsuyama/DSCF0001.JPG"
+alt="岡山県津山市の城下町">
+
+<div class="area-card-text">
 <strong>津山市</strong>
 <small>城下町・旧街道の街並み</small>
 </div>
+
 <span class="arrow">›</span>
 </a>
 
 </div>
 </section>
 
-
-<!-- 戻る -->
 <div class="back-area">
-
 <a href="../landscape.html" class="back-button">
 街並み記録トップへ戻る
 </a>
-
 </div>
 
 </main>
 
-
-<!-- フッター -->
 <footer class="site-footer">
 
 <div class="footer-title">Podzol</div>
