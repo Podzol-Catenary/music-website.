@@ -1,53 +1,422 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>podzol-catenary-picture</title>
- 
- <meta name="viewport" content="width=device-width, initial-scale=1">
- <meta name="description" content="Podzol,街並み記録,日本の古い街並み,Japanese traditional landscape">
- <link rel="stylesheet" href="./style.css">
- 
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>香川県の街並み写真・街歩き記録｜Podzol</title>
+
+<meta name="description"
+content="香川県各地の街並みや風景を撮影した写真を紹介します。">
+
+<link rel="canonical" href="https://podzol-catenary.github.io/music-website./machinami/landscape/kagawa.html">
+
+<link rel="stylesheet" href="../../../style.css">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f5f3ee;
+    color: #333;
+    font-family: "Yu Gothic", "Meiryo", sans-serif;
+    line-height: 1.8;
+}
+
+/* ヘッダー */
+.site-header {
+    background: #26352f;
+    color: white;
+    padding: 20px;
+}
+
+.header-inner {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.site-title {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    margin: 0;
+}
+
+.site-subtitle {
+    color: #d1d9d3;
+    font-size: 13px;
+    margin: 0;
+}
+
+.global-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 12px;
+}
+
+.global-nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* メイン */
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px 20px;
+}
+
+/* 県タイトル */
+.prefecture-header {
+    background: #fff;
+    padding: 35px 25px;
+    border-left: 5px solid #718477;
+    margin-bottom: 35px;
+}
+
+.prefecture-header .en {
+    font-family: Georgia, serif;
+    color: #89958a;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.prefecture-header h1 {
+    font-size: 32px;
+    margin: 5px 0;
+}
+
+.prefecture-header p {
+    margin: 8px 0 0;
+}
+
+/* 市町村セクション */
+.city-section {
+    background: white;
+    padding: 22px;
+    margin-bottom: 25px;
+    border: 1px solid #e6e2d9;
+    border-radius: 6px;
+}
+
+.city-heading {
+    margin-bottom: 18px;
+}
+
+.city-heading h2 {
+    font-size: 19px;
+    margin: 0;
+    padding-left: 12px;
+    border-left: 4px solid #718477;
+}
+
+.city-heading p {
+    color: #888;
+    font-size: 12px;
+    margin: 2px 0 0;
+    letter-spacing: 1px;
+}
+
+/* 小分類 */
+.area-heading {
+    font-size: 15px;
+    color: #596b5d;
+    margin: 20px 0 10px;
+    padding-left: 10px;
+    border-left: 3px solid #718477;
+}
+
+/* 写真一覧 */
+.area-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 18px;
+}
+
+/* 写真カード */
+.area-card {
+    display: block;
+    color: #333;
+    text-align: center;
+    text-decoration: none;
+    transition: transform 0.25s;
+    min-width: 0;
+}
+
+.area-card img {
+    width: 100%;
+    height: 145px;
+    object-fit: cover;
+    display: block;
+    border-radius: 5px;
+    transition: opacity 0.25s;
+}
+
+.area-card-text {
+    margin-top: 8px;
+}
+
+.area-card-text strong {
+    display: block;
+    font-size: 15px;
+}
+
+.area-card:hover {
+    transform: translateY(-4px);
+}
+
+.area-card:hover img {
+    opacity: 0.8;
+}
+
+/* 準備中 */
+.preparing {
+    color: #999;
+    background: #f6f5f1;
+    padding: 12px 16px;
+    font-size: 14px;
+}
+
+/* 戻る */
+.back-area {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.back-button {
+    display: inline-block;
+    padding: 12px 35px;
+    background: #34443b;
+    color: white !important;
+    text-decoration: none;
+    border-radius: 3px;
+}
+
+.back-button:hover {
+    background: #52685a;
+}
+
+/* フッター */
+.site-footer {
+    background: #26352f;
+    color: #ddd;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.site-footer a {
+    color: white;
+    text-decoration: none;
+}
+
+.footer-title {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    letter-spacing: 2px;
+}
+
+/* スマホ */
+@media (max-width: 600px) {
+
+    main {
+        padding: 20px 12px;
+    }
+
+    .prefecture-header {
+        padding: 25px 18px;
+    }
+
+    .prefecture-header h1 {
+        font-size: 27px;
+    }
+
+    .city-section {
+        padding: 16px;
+    }
+
+    .city-heading h2 {
+        font-size: 19px;
+    }
+
+    .area-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .area-card img {
+        height: 120px;
+    }
+}
+</style>
 </head>
-<body>
- 
-<h1>Podzol/街並み記録</h1>
 
-<section>
-<p>
-<h1>四国地方</h1>
-<h2>香川県</h2>
+<body id="top">
 
-<h3>高松市</h3>
-<h4>-準備中-</h4>
-<br>
+<!-- ヘッダー -->
+<header class="site-header">
+<div class="header-inner">
 
-<h3>坂出市</h3>
-<h4>-準備中-</h4>
-<br>
-
-<h3>善通寺市</h3>
-<h4>-準備中-</h4>
-<br>
-
-<h3>綾歌郡</h3>
-   <a href="kagawa/utatsu/utatsu.html" class="link-button"> ▶︎宇多津町 (準備中)</a> <br>
-<br>
-
-<h3>香川郡</h3>
-   <a href="kagawa/kagawa/naoshima/naoshima.html" class="link-button"> ▶︎直島町 直島</a> <br>
-<br>
-<h3>小豆郡</h3>
-   <a href="kagawa/syoudo/teshima/teshima.html" class="link-button"> ▶︎豊島家浦</a> <br>
-
+<p class="site-title">Podzol</p>
+<p class="site-subtitle">
+日本各地の古い街並み・街歩き・風景写真
 </p>
+
+<nav class="global-nav">
+<a href="./landscape.html">Home</a>
+<a href="./landscape.html#regions">地域から探す</a>
+<a href="../../film/film.html">Film</a>
+</nav>
+
+</div>
+</header>
+
+<main>
+
+<!-- 県タイトル -->
+<section class="prefecture-header">
+
+<div class="en">KAGAWA PREFECTURE</div>
+
+<h1>香川県の街並み記録</h1>
+
+<p>
+香川県各地で撮影した街並みと風景を紹介します。
+</p>
+
 </section>
 
-<hr class="line">
+<!-- 高松市 -->
+<section class="city-section">
+
+<div class="city-heading">
+<h2>高松市</h2>
+<p>TAKAMATSU CITY</p>
+</div>
+
+<p class="preparing">現在準備中です。</p>
+
+</section>
+
+<!-- 坂出市 -->
+<section class="city-section">
+
+<div class="city-heading">
+<h2>坂出市</h2>
+<p>SAKAIDE CITY</p>
+</div>
+
+<p class="preparing">現在準備中です。</p>
+
+</section>
+
+<!-- 善通寺市 -->
+<section class="city-section">
+
+<div class="city-heading">
+<h2>善通寺市</h2>
+<p>ZENTSUJI CITY</p>
+</div>
+
+<p class="preparing">現在準備中です。</p>
+
+</section>
+
+<!-- 綾歌郡 -->
+<section class="city-section">
+
+<div class="city-heading">
+<h2>綾歌郡</h2>
+<p>AYA DISTRICT</p>
+</div>
+
+<div class="area-list">
+
+<a href="kagawa/utatsu/utatsu.html" class="area-card">
+<img src="kagawa/utatsu/1.JPG"
+alt="香川県宇多津町の街並み">
+<div class="area-card-text">
+<strong>宇多津町</strong>
+</div>
+</a>
+
+</div>
+</section>
+
+<!-- 香川郡 -->
+<section class="city-section">
+
+<div class="city-heading">
+<h2>香川郡</h2>
+<p>KAGAWA DISTRICT</p>
+</div>
+
+<div class="area-list">
+
+<a href="kagawa/kagawa/naoshima/naoshima.html" class="area-card">
+<img src="kagawa/kagawa/naoshima/1.JPG"
+alt="香川県直島町の街並み">
+<div class="area-card-text">
+<strong>直島</strong>
+</div>
+</a>
+
+</div>
+</section>
+
+<!-- 小豆郡 -->
+<section class="city-section">
+
+<div class="city-heading">
+<h2>小豆郡</h2>
+<p>SHODO DISTRICT</p>
+</div>
+
+<div class="area-list">
+
+<a href="kagawa/syoudo/teshima/teshima.html" class="area-card">
+<img src="kagawa/syoudo/teshima/1.JPG"
+alt="香川県豊島家浦の街並み">
+<div class="area-card-text">
+<strong>豊島・家浦</strong>
+</div>
+</a>
+
+</div>
+</section>
+
+<!-- 戻る -->
+<div class="back-area">
+<a href="./landscape.html" class="back-button">
+街並み記録トップへ戻る
+</a>
+</div>
+
+</main>
+
+<!-- フッター -->
+<footer class="site-footer">
+
+<div class="footer-title">Podzol</div>
+
 <p>
-<a href="https://podzol-catenary.github.io/music-website./machinami/landscape/landscape.html"> ▶︎戻る</a>
+日本各地の街並み・風景・暮らしの記録
 </p>
-<hr class="line">
+
+<p>
+<a href="#top">ページ上部へ戻る ↑</a>
+</p>
+
+<p style="font-size:12px;color:#aaa;">
+© Podzol
+</p>
+
+</footer>
 
 </body>
 </html>
